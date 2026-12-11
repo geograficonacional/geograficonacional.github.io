@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>National Geographic Yosemite</title>
+        <style>
+            p {
+                font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+                font-weight: lighter;
+            }
+            iframe {
+                width:1000px;
+                height:3000px;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <p><img src="logo.svg" id="mainlogo">  Welcome To National Geographic Yosemite!</p>
+            <iframe src="https://www.nationalgeographic.com/"></iframe>
+        </header>
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+            const logo = document.getElementById("mainlogo");
+            if (!logo) return;
+
+            let clickTimestamps = [];
+            const REQUIRED_CLICKS = 3;
+            const TIME_WINDOW_MS = 5000;
+
+            logo.addEventListener("click", () => {
+                const now = Date.now();
+
+                // Keep only clicks that occurred within the last 5 seconds
+                clickTimestamps = clickTimestamps.filter(
+                (timestamp) => now - timestamp <= TIME_WINDOW_MS
+                );
+
+                clickTimestamps.push(now);
+
+                if (clickTimestamps.length >= REQUIRED_CLICKS) {
+                clickTimestamps = [];
+                window.location.href = "/explore/geographica.html";
+                }
+            });
+            });
+        </script>
+    </body>
+</html>
